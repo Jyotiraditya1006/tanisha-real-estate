@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="{{ listing.title }} — {{ listing.price_display }} in {{ listing.sector }}, Kharghar. {{ listing.area_sqft }} sq ft {{ listing.property_type }}.">
+<link rel="icon" href="data:,">
+<title>{{ listing.title }} — {{ settings.brand_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+<header class="nav solid">
+  <a class="brand" href="/"><b>TANISHA<em>.</em></b><span>REAL ESTATE</span></a>
+  <nav>
+    <a href="/#explore">Tower</a>
+    <a href="/#listings">All Listings</a>
+    <a href="/#emi">EMI Tool</a>
+    <a href="/#visit">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="nav-call" href="tel:{{ settings.phone_primary | replace(' ', '') }}">Call Us</a>
+  </div>
+</header>
+
+<main class="wrap detail-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a> <span>/</span>
+    <a href="/#listings">Listings</a> <span>/</span>
+    <span>{{ listing.sector }}</span> <span>/</span>
+    <span>{{ listing.title }}</span>
+  </div>
+
+  <div class="detail-grid">
+    <div>
+      <div class="detail-gallery-main">
+        <img id="detailMainImg" src="{{ listing.cover_image }}" alt="{{ listing.title }}">
+      </div>
+      {% if listing.images | length > 1 %}
+      <div class="detail-thumbs" id="detailThumbs">
+        {% for img in listing.images %}
+        <button type="button" class="{% if loop.first %}active{% endif %}" data-src="{{ img }}" aria-label="View photo {{ loop.index }}">
+          <img src="{{ img }}" alt="">
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div style="margin-top:30px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <span class="badge {% if listing.purpose == 'rent' %}badge-rent{% else %}badge-buy{% endif %}">For {{ listing.purpose | title }}</span>
+          <span class="badge badge-featured">{{ listing.property_type }}</span>
+          {% if listing.status != 'available' %}
+          <span class="badge badge-{{ listing.status }}">{{ listing.status | title }}</span>
+          {% endif %}
+        </div>
+        <h1 style="font-family:var(--serif);font-weight:500;font-size:clamp(36px,5vw,56px);line-height:1.04;margin:8px 0">{{ listing.title }}</h1>
+        <p style="color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:6px 0 0">
+          {{ listing.society_name ~ ' · ' if listing.society_name else '' }}{{ listing.sector }}, Kharghar · Navi Mumbai
+        </p>
+
+        <div class="spec-grid">
+          <div class="spec-tile"><span>Carpet / Area</span><b>{{ listing.area_sqft }} sq ft</b></div>
+          <div class="spec-tile"><span>Floor</span><b>Level {{ listing.floor_level }} / {{ listing.total_floors }}</b></div>
+          <div class="spec-tile"><span>Tier</span><b>{{ listing.floor_category | title }}</b></div>
+          <div class="spec-tile"><span>Bathrooms</span><b>{{ listing.bathrooms }}</b></div>
+          <div class="spec-tile"><span>Parking</span><b>{{ listing.parking }}</b></div>
+          <div class="spec-tile"><span>Furnishing</span><b>{{ listing.furnishing }}</b></div>
+          <div class="spec-tile"><span>Facing</span><b>{{ listing.facing }}</b></div>
+          <div class="spec-tile"><span>Possession</span><b>{{ listing.possession }}</b></div>
+          <div class="spec-tile"><span>Views</span><b>{{ listing.view_count }}</b></div>
+        </div>
+
+        <div style="margin-top:32px">
+          <h2 style="font-family:var(--serif);font-size:32px;font-weight:500;margin:0 0 12px">About this home</h2>
+          <p style="color:#cfd7e4;font-size:16px;line-height:1.8;margin:0">{{ listing.description }}</p>
+        </div>
+
+        {% if listing.highlights %}
+        <div style="margin-top:30px">
+          <h2 style="font-family:var(--serif);font-size:30px;font-weight:500;margin:0">Key Highlights</h2>
+          <ul class="highlight-list">
+            {% for h in listing.highlights %}<li>{{ h }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        {% if listing.amenities %}
+        <div style="margin-top:30px">
+          <h2 style="font-family:var(--serif);font-size:30px;font-weight:500;margin:0">Amenities</h2>
+          <div class="amenity-chips">
+            {% for a in listing.amenities %}<span>{{ a }}</span>{% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        {% if listing.rera_id %}
+        <p class="note" style="margin-top:26px">MahaRERA Registration: <strong style="color:var(--cream)">{{ listing.rera_id }}</strong></p>
+        {% endif %}
+      </div>
+    </div>
+
+    <aside class="detail-sidebar">
+      <div class="prop-sector">{% if listing.purpose == 'rent' %}Monthly Rent{% else %}Asking Price{% endif %}</div>
+      <div class="detail-price">{{ listing.price_display }}</div>
+      <div class="detail-sub">
+        {% if listing.purpose == 'rent' and listing.deposit %}
+          Security Deposit: ₹{{ "{:,}".format(listing.deposit) }}
+        {% elif listing.price_per_sqft %}
+          Approx. ₹{{ "{:,}".format(listing.price_per_sqft) }} / sq ft
+        {% endif %}
+      </div>
+
+      <div style="display:grid;gap:10px;margin-bottom:24px">
+        <a class="btn btn-gold" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Enquire on WhatsApp →</a>
+        <a class="btn btn-ghost" href="tel:{{ settings.phone_primary | replace(' ', '') }}">Call {{ settings.phone_primary }}</a>
+        <button type="button" class="btn btn-subtle" id="copyShareBtn">Copy Shareable Link</button>
+      </div>
+
+      <div style="border-top:1px solid var(--line2);padding-top:22px">
+        <h3 style="font-family:var(--serif);font-size:28px;font-weight:500;margin:0 0 6px">Schedule a Private Tour</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Pick a date and time for this property.</p>
+        <form id="detailVisitForm">
+          <input type="hidden" id="dvListingId" value="{{ listing.id }}">
+          <div class="field">
+            <label for="dvName">Full Name *</label>
+            <input id="dvName" type="text" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="dvPhone">Phone / WhatsApp *</label>
+            <input id="dvPhone" type="tel" required placeholder="+91 98XXX XXXXX">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="dvDate">Date *</label>
+              <input id="dvDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="dvTime">Time Slot *</label>
+              <select id="dvTime" required>
+                <option value="10:00 AM – 11:30 AM">10:00–11:30 AM</option>
+                <option value="11:30 AM – 1:00 PM">11:30–1:00 PM</option>
+                <option value="4:00 PM – 6:00 PM" selected>4:00–6:00 PM</option>
+                <option value="6:00 PM – 8:00 PM">6:00–8:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="enquiry-actions">
+            <button type="submit" class="btn btn-gold" id="dvSubmit">Request Site Visit</button>
+          </div>
+          <p class="enquiry-status" id="dvStatus" role="status"></p>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  {% if similar %}
+  <section style="margin-top:76px;border-top:1px solid var(--line2);padding-top:52px">
+    <div class="sec-head">
+      <div class="eyebrow">You May Also Like</div>
+      <h2>Similar homes in <i>Kharghar.</i></h2>
+    </div>
+    <div class="prop-grid" style="margin-top:32px">
+      {% for item in similar %}
+      <article class="prop-card">
+        <a class="prop-media" href="/listings/{{ item.slug }}">
+          <img src="{{ item.cover_image }}" alt="{{ item.title }}" loading="lazy">
+          <div class="prop-badges">
+            <span class="badge {% if item.purpose == 'rent' %}badge-rent{% else %}badge-buy{% endif %}">For {{ item.purpose | title }}</span>
+          </div>
+          <div class="prop-price-tag">{{ item.price_display }}</div>
+        </a>
+        <div class="prop-body">
+          <div class="prop-sector">{{ item.sector }} · Level {{ item.floor_level }}</div>
+          <h3><a href="/listings/{{ item.slug }}">{{ item.title }}</a></h3>
+          <div class="prop-specs">
+            <span><strong>{{ item.property_type }}</strong></span>
+            <span><strong>{{ item.area_sqft }}</strong> sq ft</span>
+            <span>{{ item.furnishing }}</span>
+          </div>
+          <div class="prop-actions" style="grid-template-columns:1fr">
+            <a class="btn btn-ghost btn-sm" href="/listings/{{ item.slug }}">View Property →</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+<footer>
+  <div>
+    <div class="fbrand">TANISHA<span style="color:var(--gold)">.</span> REAL ESTATE</div>
+    <p>{{ settings.tagline }} · {{ settings.hours }} · {{ settings.phone_primary }}</p>
+  </div>
+  <div class="footer-links">
+    <a href="/">← Back to Home</a>
+    <a href="/#listings">All Listings</a>
+    <a href="/admin">Agent Portal</a>
+  </div>
+</footer>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(function(){
+  const mainImg = document.getElementById("detailMainImg");
+  document.querySelectorAll("#detailThumbs button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      mainImg.src = btn.dataset.src;
+      document.querySelectorAll("#detailThumbs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+
+  const dateInput = document.getElementById("dvDate");
+  if (dateInput) {
+    const t = new Date(); t.setDate(t.getDate() + 1);
+    const iso = t.toISOString().split("T")[0];
+    dateInput.min = new Date().toISOString().split("T")[0];
+    dateInput.value = iso;
+  }
+
+  function toast(msg, type){
+    const w = document.getElementById("toastWrap");
+    const el = document.createElement("div");
+    el.className = "toast " + (type || "");
+    el.textContent = msg;
+    w.appendChild(el);
+    setTimeout(() => el.remove(), 3800);
+  }
+
+  const copyBtn = document.getElementById("copyShareBtn");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast("Property link copied!", "ok");
+      } catch {
+        toast("Copy URL from your browser address bar.");
+      }
+    });
+  }
+
+  const form = document.getElementById("detailVisitForm");
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("dvSubmit");
+      const status = document.getElementById("dvStatus");
+      btn.disabled = true;
+      status.textContent = "Scheduling your visit…";
+      try {
+        const res = await fetch("/api/site-visits", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+            listing_id: Number(document.getElementById("dvListingId").value),
+            name: document.getElementById("dvName").value.trim(),
+            phone: document.getElementById("dvPhone").value.trim(),
+            preferred_date: document.getElementById("dvDate").value,
+            preferred_time: document.getElementById("dvTime").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Could not schedule visit.");
+        status.textContent = data.message + " Ref: " + data.lead_ref;
+        toast("Site visit requested (" + data.lead_ref + ")", "ok");
+        form.reset();
+        if (dateInput) dateInput.value = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+      } catch (err) {
+        status.textContent = err.message;
+        toast(err.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

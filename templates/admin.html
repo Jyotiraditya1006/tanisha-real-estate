@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Agent CRM — {{ settings.brand_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/styles.css">
+<link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- LOGIN VIEW -->
+<div class="login-shell" id="loginShell">
+  <form class="login-card" id="loginForm">
+    <a class="brand" href="/"><b>TANISHA<em>.</em></b><span>AGENT CRM PORTAL</span></a>
+    <h1>Welcome back.</h1>
+    <p>Sign in to manage verified listings, incoming leads, site visits, reviews, and site settings.</p>
+    <div class="field">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" required autocomplete="username" placeholder="admin@tanisharealestate.in">
+    </div>
+    <div class="field">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter password">
+    </div>
+    <div class="enquiry-actions">
+      <button type="submit" class="btn btn-gold" id="loginBtn">Sign In →</button>
+    </div>
+    <div class="login-err" id="loginErr" role="alert"></div>
+    <div class="login-hint">
+      Default local credentials (change in Settings or via env vars):<br>
+      Email: <code>admin@tanisharealestate.in</code> · Password: <code>Tanisha@2026</code><br>
+      <a href="/" style="color:#e7c987;display:inline-block;margin-top:8px;text-decoration:none">← Return to public website</a>
+    </div>
+  </form>
+</div>
+
+<!-- CRM SHELL -->
+<div class="crm-shell" id="crmShell" hidden>
+  <aside class="crm-sidebar">
+    <a class="brand crm-brand" href="/"><b>TANISHA<em>.</em></b><span>CRM DASHBOARD</span></a>
+    <button type="button" class="crm-nav-btn active" data-tab="overview">Overview</button>
+    <button type="button" class="crm-nav-btn" data-tab="listings">Listings <span class="crm-badge" id="navListingsCount">0</span></button>
+    <button type="button" class="crm-nav-btn" data-tab="leads">Leads <span class="crm-badge" id="navNewLeadsCount">0</span></button>
+    <button type="button" class="crm-nav-btn" data-tab="visits">Site Visits <span class="crm-badge" id="navVisitsCount">0</span></button>
+    <button type="button" class="crm-nav-btn" data-tab="reviews">Reviews <span class="crm-badge" id="navReviewsCount">0</span></button>
+    <button type="button" class="crm-nav-btn" data-tab="settings">Settings</button>
+    <div class="crm-side-foot">
+      <a class="btn btn-subtle btn-sm" href="/" target="_blank" rel="noopener">View Live Site ↗</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="crm-main">
+    <!-- OVERVIEW -->
+    <section class="tab-pane" id="tab-overview">
+      <div class="crm-topbar">
+        <div>
+          <h2>Executive Overview</h2>
+          <p id="welcomeUser">Live snapshot of Tanisha Real Estate inventory &amp; pipeline.</p>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" id="quickAddListingBtn">+ Add New Listing</button>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="crm-grid-2">
+        <div class="crm-panel">
+          <h3>Recent Leads</h3>
+          <div class="table-wrap" id="recentLeadsBox"></div>
+        </div>
+        <div class="crm-panel">
+          <h3>Listings by Sector</h3>
+          <div class="bar-list" id="sectorChart"></div>
+        </div>
+      </div>
+      <div class="crm-grid-2">
+        <div class="crm-panel">
+          <h3>Upcoming Site Visits</h3>
+          <div class="table-wrap" id="upcomingVisitsBox"></div>
+        </div>
+        <div class="crm-panel">
+          <h3>Lead Pipeline Breakdown</h3>
+          <div class="bar-list" id="statusChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section class="tab-pane" id="tab-listings" hidden>
+      <div class="crm-topbar">
+        <div>
+          <h2>Property Listings</h2>
+          <p>Create, edit, feature, upload photos, and manage availability.</p>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" id="addListingBtn">+ New Listing</button>
+      </div>
+      <div class="crm-panel">
+        <div class="crm-toolbar">
+          <input type="search" id="adminListingSearch" placeholder="Search listings…" style="min-width:240px">
+          <select id="adminListingStatusFilter">
+            <option value="">All Statuses</option>
+            <option value="available">Available</option>
+            <option value="reserved">Reserved</option>
+            <option value="sold">Sold</option>
+            <option value="rented">Rented</option>
+          </select>
+        </div>
+        <div class="table-wrap" id="adminListingsTable"></div>
+      </div>
+    </section>
+
+    <!-- LEADS -->
+    <section class="tab-pane" id="tab-leads" hidden>
+      <div class="crm-topbar">
+        <div>
+          <h2>Leads &amp; Enquiries</h2>
+          <p>Track every buyer, seller, and tenant from first hello to keys in hand.</p>
+        </div>
+        <a class="btn btn-subtle btn-sm" href="/api/admin/leads/export.csv">Export CSV ↓</a>
+      </div>
+      <div class="crm-panel">
+        <div class="crm-toolbar">
+          <input type="search" id="adminLeadSearch" placeholder="Search name, phone, ref…" style="min-width:240px">
+          <select id="adminLeadStatus">
+            <option value="">All Statuses</option>
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="visit_scheduled">Visit Scheduled</option>
+            <option value="negotiating">Negotiating</option>
+            <option value="closed_won">Closed Won</option>
+            <option value="closed_lost">Closed Lost</option>
+          </select>
+          <select id="adminLeadIntent">
+            <option value="">All Intents</option>
+            <option value="buy">Buy</option>
+            <option value="sell">Sell</option>
+            <option value="rent">Rent</option>
+          </select>
+        </div>
+        <div class="table-wrap" id="adminLeadsTable"></div>
+      </div>
+    </section>
+
+    <!-- VISITS -->
+    <section class="tab-pane" id="tab-visits" hidden>
+      <div class="crm-topbar">
+        <div>
+          <h2>Site Visits</h2>
+          <p>Confirm, reschedule, or mark scheduled property walkthroughs complete.</p>
+        </div>
+      </div>
+      <div class="crm-panel">
+        <div class="table-wrap" id="adminVisitsTable"></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="tab-pane" id="tab-reviews" hidden>
+      <div class="crm-topbar">
+        <div>
+          <h2>Client Reviews</h2>
+          <p>Approve customer testimonials to display on the public website.</p>
+        </div>
+      </div>
+      <div class="crm-panel">
+        <div class="table-wrap" id="adminReviewsTable"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="tab-pane" id="tab-settings" hidden>
+      <div class="crm-topbar">
+        <div>
+          <h2>Site Settings &amp; Security</h2>
+          <p>Update contact details, office addresses, public metrics, and your password.</p>
+        </div>
+      </div>
+      <form class="crm-panel" id="settingsForm">
+        <h3>Business &amp; Contact Information</h3>
+        <div class="settings-grid" id="settingsFields"></div>
+        <div style="margin-top:22px">
+          <button type="submit" class="btn btn-gold btn-sm">Save Settings</button>
+        </div>
+      </form>
+      <form class="crm-panel" id="passwordForm">
+        <h3>Change Admin Password</h3>
+        <div class="form-grid-2" style="max-width:600px">
+          <div class="field">
+            <label for="curPw">Current Password</label>
+            <input id="curPw" type="password" required>
+          </div>
+          <div class="field">
+            <label for="newPw">New Password (min 8 chars)</label>
+            <input id="newPw" type="password" required minlength="8">
+          </div>
+        </div>
+        <div style="margin-top:18px">
+          <button type="submit" class="btn btn-subtle btn-sm">Update Password</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- LISTING CREATE/EDIT MODAL -->
+<div class="modal-backdrop" id="listingModal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="listingModalTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="listingModalTitle">Add New Listing</h3>
+        <p>Changes appear immediately on the live website.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="listingModal">✕</button>
+    </div>
+    <form id="listingForm">
+      <input type="hidden" id="lfId">
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="lfTitle">Property Title *</label>
+          <input id="lfTitle" type="text" required placeholder="e.g. Skyline 3 BHK Corner Suite">
+        </div>
+        <div class="field">
+          <label for="lfSociety">Society / Building Name</label>
+          <input id="lfSociety" type="text" placeholder="e.g. Regency Heights">
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="lfPurpose">Purpose *</label>
+          <select id="lfPurpose">
+            <option value="buy">Buy (Sale)</option>
+            <option value="rent">Rent</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lfType">Configuration *</label>
+          <select id="lfType">
+            <option value="1 BHK">1 BHK</option>
+            <option value="2 BHK" selected>2 BHK</option>
+            <option value="3 BHK">3 BHK</option>
+            <option value="4 BHK">4 BHK</option>
+            <option value="Penthouse">Penthouse</option>
+            <option value="Commercial">Commercial</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lfSector">Sector *</label>
+          <input id="lfSector" type="text" required placeholder="e.g. Sector 6">
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="lfPrice">Price / Monthly Rent (₹) *</label>
+          <input id="lfPrice" type="number" min="1" required placeholder="e.g. 14500000 or 38000">
+        </div>
+        <div class="field">
+          <label for="lfDeposit">Deposit (Rentals, ₹)</label>
+          <input id="lfDeposit" type="number" min="0" value="0">
+        </div>
+        <div class="field">
+          <label for="lfArea">Area (sq ft) *</label>
+          <input id="lfArea" type="number" min="100" required placeholder="e.g. 1250">
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="lfFloorLevel">Floor Level</label>
+          <input id="lfFloorLevel" type="number" min="1" max="60" value="12">
+        </div>
+        <div class="field">
+          <label for="lfTotalFloors">Total Floors</label>
+          <input id="lfTotalFloors" type="number" min="1" max="80" value="28">
+        </div>
+        <div class="field">
+          <label for="lfStatus">Status</label>
+          <select id="lfStatus">
+            <option value="available">Available</option>
+            <option value="reserved">Reserved</option>
+            <option value="sold">Sold</option>
+            <option value="rented">Rented</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="lfBedrooms">Bedrooms</label>
+          <input id="lfBedrooms" type="number" min="0" max="12" value="2">
+        </div>
+        <div class="field">
+          <label for="lfBathrooms">Bathrooms</label>
+          <input id="lfBathrooms" type="number" min="1" max="12" value="2">
+        </div>
+        <div class="field">
+          <label for="lfFurnishing">Furnishing</label>
+          <select id="lfFurnishing">
+            <option value="Unfurnished">Unfurnished</option>
+            <option value="Semi-Furnished" selected>Semi-Furnished</option>
+            <option value="Furnished">Furnished</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid-3">
+        <div class="field">
+          <label for="lfParking">Parking</label>
+          <input id="lfParking" type="text" value="1 Covered">
+        </div>
+        <div class="field">
+          <label for="lfFacing">Facing</label>
+          <input id="lfFacing" type="text" value="East">
+        </div>
+        <div class="field">
+          <label for="lfPossession">Possession</label>
+          <input id="lfPossession" type="text" value="Ready to Move">
+        </div>
+      </div>
+      <div class="field">
+        <label for="lfRera">MahaRERA ID (optional)</label>
+        <input id="lfRera" type="text" placeholder="e.g. P52000028412">
+      </div>
+      <div class="field">
+        <label for="lfDesc">Description</label>
+        <textarea id="lfDesc" placeholder="Detailed overview of views, layout, locality, and society…"></textarea>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="lfHighlights">Highlights (one per line)</label>
+          <textarea id="lfHighlights" placeholder="Corner unit with cross-ventilation&#10;5 mins from Metro Station"></textarea>
+        </div>
+        <div class="field">
+          <label for="lfAmenities">Amenities (comma separated)</label>
+          <textarea id="lfAmenities" placeholder="Swimming Pool, Gymnasium, Clubhouse, 24x7 Security"></textarea>
+        </div>
+      </div>
+      <div class="field">
+        <label>Photos (upload JPG/PNG/WEBP or paste URL)</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <input type="file" id="lfUploadInput" accept=".jpg,.jpeg,.png,.webp" style="flex:1;min-width:200px">
+          <input type="text" id="lfImageUrlInput" placeholder="/static/images/living-room.jpg" style="flex:1;min-width:200px">
+          <button type="button" class="btn btn-subtle btn-sm" id="lfAddImageUrlBtn">Add URL</button>
+        </div>
+        <div class="img-chips" id="lfImageChips"></div>
+      </div>
+      <label class="check-line">
+        <input type="checkbox" id="lfFeatured"> Feature this listing at the top of the public site
+      </label>
+      <div class="enquiry-actions" style="display:flex;gap:12px;justify-content:flex-end;margin-top:22px">
+        <button type="button" class="btn btn-subtle" data-close-modal="listingModal">Cancel</button>
+        <button type="submit" class="btn btn-gold" id="lfSaveBtn">Save Listing</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- LEAD NOTES MODAL -->
+<div class="modal-backdrop" id="leadModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="leadModalTitle">Lead Details</h3>
+        <p id="leadModalRef"></p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="leadModal">✕</button>
+    </div>
+    <div id="leadDetailsSummary" style="font-size:13.5px;color:#cfd7e4;line-height:1.7;margin-bottom:14px"></div>
+    <form id="leadEditForm">
+      <input type="hidden" id="leId">
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="leStatus">Pipeline Status</label>
+          <select id="leStatus">
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="visit_scheduled">Visit Scheduled</option>
+            <option value="negotiating">Negotiating</option>
+            <option value="closed_won">Closed Won</option>
+            <option value="closed_lost">Closed Lost</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="leAssigned">Assigned To</label>
+          <input id="leAssigned" type="text" placeholder="e.g. Tanisha Team">
+        </div>
+      </div>
+      <div class="field">
+        <label for="leNotes">Internal Follow-up Notes</label>
+        <textarea id="leNotes" placeholder="Log calls, site visit feedback, price offers…"></textarea>
+      </div>
+      <div class="enquiry-actions" style="display:flex;gap:10px;justify-content:flex-end">
+        <button type="button" class="btn btn-subtle" data-close-modal="leadModal">Close</button>
+        <button type="submit" class="btn btn-gold">Save Update</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<script src="/static/js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="{{ settings.brand_name }}, Kharghar, Navi Mumbai — buy, sell and rent verified homes with a local team. Call or WhatsApp {{ settings.phone_primary }}.">
+<link rel="icon" href="data:,">
+<title>{{ settings.brand_name }} — Kharghar, Navi Mumbai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><b>TANISHA<em>.</em></b><span>REAL ESTATE</span></a>
+  <nav>
+    <a href="#explore">Tower</a>
+    <a href="#listings">Listings</a>
+    <a href="#emi">EMI Tool</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit Us</a>
+  </nav>
+  <div class="nav-actions">
+    <button type="button" class="nav-shortlist" id="shortlistNavBtn" title="View saved homes">
+      ♡ <span id="shortlistCount">0</span>
+    </button>
+    <a class="nav-call" href="tel:{{ settings.phone_primary | replace(' ', '') }}">Call<span class="hide-xs"> Us</span></a>
+    <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <button type="button" class="mobile-menu-close" id="mobileMenuClose">Close ✕</button>
+  <a href="#explore">Choose Floor</a>
+  <a href="#listings">Live Listings</a>
+  <a href="#emi">EMI Calculator</a>
+  <a href="#services">Buy · Sell · Rent</a>
+  <a href="#reviews">Client Reviews</a>
+  <a href="#visit">Visit Us</a>
+  <a href="/admin">Agent Portal</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="eyebrow">{{ settings.tagline }}</div>
+    <h1>The address<br>you've been<br><i>looking for.</i></h1>
+    <p class="lede">{{ settings.brand_name }} helps Kharghar buy, sell and rent verified homes — from first site visit to final keys, with a local team that knows every sector, society and skyline view.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#listings">Browse Live Homes&nbsp;→</a>
+      <button type="button" class="btn btn-ghost" data-open-visit="">Book Site Visit</button>
+      <a class="btn btn-ghost" href="https://wa.me/{{ settings.phone_primary_raw }}?text=Hi%20Tanisha%20Real%20Estate%2C%20I%27m%20looking%20for%20a%20home%20in%20Kharghar." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to fly</div>
+  <div class="hero-stats">
+    <div><b>{{ settings.stat_rating }}</b><span>Public rating</span></div>
+    <div><b>{{ settings.stat_reviews }}</b><span>Ratings &amp; reviews</span></div>
+    <div><b>{{ settings.stat_years }}</b><span>In business*</span></div>
+    <div><b>{{ settings.stat_hours }}</b><span>Open daily, AM–PM</span></div>
+  </div>
+</section>
+
+<!-- FLYTHROUGH -->
+<section class="fly" id="fly" aria-label="Scroll flythrough">
+  <div class="fly-sticky">
+    <img class="fly-img" id="flyImg" src="/static/images/tower-facade.jpg" alt="A residential tower facade glowing gold against a deep blue dusk sky" loading="eager">
+    <div class="fly-copy">
+      <div class="fly-fade" id="flyFade">
+        <div class="step" id="flyStep">01 — The Approach</div>
+        <h2 id="flyTitle">Rise above<br>Kharghar.</h2>
+        <p id="flyText">Keep scrolling. We fly you up the facade — the same way we walk every client through a building, floor by floor, view by view.</p>
+      </div>
+    </div>
+    <div class="fly-rail" aria-hidden="true"><i id="rail0"></i><i id="rail1"></i><i id="rail2"></i></div>
+  </div>
+</section>
+
+<!-- FLOOR EXPLORER -->
+<section class="explorer" id="explore">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Choose Your Floor</div>
+      <h2>Tap a floor.<br><i>Step inside.</i></h2>
+      <p>Every height lives differently — garden calm, hill views, sky residences, or the penthouse terrace. Slide to a level, tap the tower to pick your floor, then jump directly to matching verified listings in our live database.</p>
+    </div>
+    <div class="ex-grid">
+      <div class="facade reveal" id="facadeBox">
+        <img src="/static/images/tower-facade.jpg" alt="Tower facade at dusk with selectable floor levels">
+        <div class="level-band" id="levelBand" aria-hidden="true"></div>
+        <div class="level-marker" id="levelMarker" aria-hidden="true"><span id="levelMarkerText">Level 12</span></div>
+        <button class="hotspot" type="button" data-floor="penthouse" style="left:52%;top:13%"><i>◆</i>Penthouse</button>
+        <button class="hotspot" type="button" data-floor="sky" style="left:44%;top:36%"><i>◆</i>Sky</button>
+        <button class="hotspot" type="button" data-floor="hill" style="left:56%;top:60%"><i>◆</i>Hill View</button>
+        <button class="hotspot" type="button" data-floor="garden" style="left:46%;top:83%"><i>◆</i>Garden</button>
+      </div>
+      <div class="floor-panel reveal">
+        <div class="level-head">
+          <span>Level</span>
+          <b id="levelNum">12</b>
+          <div><strong id="levelType">Hill View</strong><small>Hover, tap or drag on the tower — or slide</small></div>
+          <span class="floor-live-pill" id="floorLiveCount">Live inventory</span>
+        </div>
+        <input class="level-slider" id="levelSlider" type="range" min="2" max="28" step="1" value="12" aria-label="Choose your level, 2 to 28">
+        <div class="level-scale"><span>L2 · Garden</span><span>L28 · Penthouse</span></div>
+        <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="Choose your floor"></div>
+        <div class="floor-body">
+          <div>
+            <div class="floor-range" id="floorRange"></div>
+            <h3 id="floorTitle"></h3>
+            <p id="floorDesc"></p>
+            <ul class="floor-specs" id="floorSpecs"></ul>
+          </div>
+          <div class="floor-thumb"><img id="floorImg" src="/static/images/master-bedroom.jpg" alt="Illustrative interior for the selected floor"></div>
+        </div>
+        <div class="floor-cta">
+          <button type="button" class="btn btn-gold" id="floorView">View Inside&nbsp;→</button>
+          <button type="button" class="btn btn-ghost" id="floorFilterListings">See Matching Homes</button>
+          <a class="btn btn-subtle" id="floorEnter" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="note">Selecting a floor tier filters live verified listings below and pre-fills your preferred level in WhatsApp enquiries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESIDENCES SHOWCASE -->
+<section id="residences">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Signature Collections</div>
+      <h2>Homes for every<br><i>chapter of life.</i></h2>
+      <p>Tap any lifestyle card to step inside the panoramic viewer — or filter our live Kharghar inventory right below.</p>
+    </div>
+    <div class="res-grid">
+      <a class="res-card reveal" data-view="res2" href="#listings">
+        <img src="/static/images/living-room.jpg" alt="Warm living room with floor-to-ceiling windows at sunset" loading="lazy">
+        <div class="res-in"><div class="tag">2 BHK · Family Homes</div><h3>Evenings by the window</h3><p>Sunlit living rooms and practical layouts near schools, markets and the station.</p><span class="enter">View Inside</span></div>
+      </a>
+      <a class="res-card reveal" data-view="res3" href="#listings">
+        <img src="/static/images/master-bedroom.jpg" alt="Calm master bedroom with warm wood panelling and city views" loading="lazy">
+        <div class="res-in"><div class="tag">3 BHK · Hill View</div><h3>Wake up to the hills</h3><p>Higher floors, greener views and room for everyone — Kharghar at its calmest.</p><span class="enter">View Inside</span></div>
+      </a>
+      <a class="res-card reveal" data-view="respent" href="#listings">
+        <img src="/static/images/penthouse-terrace.webp" alt="Penthouse terrace with dining table and skyline view at dusk" loading="lazy">
+        <div class="res-in"><div class="tag">Penthouse · Terrace</div><h3>Dinner above the city</h3><p>Private terraces and skyline sunsets for those who host as beautifully as they live.</p><span class="enter">View Inside</span></div>
+      </a>
+      <a class="res-card reveal" data-view="resrent" href="#listings">
+        <img src="/static/images/kitchen.jpg" alt="Bright marble kitchen with island counter" loading="lazy">
+        <div class="res-in"><div class="tag">Rentals · Ready to Move</div><h3>Move in this month</h3><p>Furnished and semi-furnished rentals, verified in person before we show them to you.</p><span class="enter">View Inside</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE LISTINGS EXPLORER -->
+<section class="listings-sec" id="listings">
+  <div class="wrap">
+    <div class="sec-head-row reveal">
+      <div class="sec-head">
+        <div class="eyebrow">Live Kharghar Inventory</div>
+        <h2>Verified homes,<br><i>updated in real time.</i></h2>
+        <p>Filter by buy or rent, floor tier, configuration, sector, or furnishing. Shortlist your favourites, compare up to three side by side, or book a private tour.</p>
+      </div>
+      <button type="button" class="btn btn-subtle" id="toggleSavedOnlyBtn">♡ View Shortlist (<span id="shortlistInlineCount">0</span>)</button>
+    </div>
+
+    <div class="filter-bar reveal">
+      <div class="filter-row-top">
+        <div class="purpose-pills" id="purposePills" role="tablist" aria-label="Listing purpose">
+          <button type="button" class="active" data-purpose="">All</button>
+          <button type="button" data-purpose="buy">Buy</button>
+          <button type="button" data-purpose="rent">Rent</button>
+        </div>
+        <div class="search-box">
+          <span class="ico" aria-hidden="true">⌕</span>
+          <input id="filterSearch" type="search" placeholder="Search society, sector, title (e.g. Regency, Sector 20, Metro)…">
+        </div>
+      </div>
+      <div class="filter-row-bot">
+        <select id="filterType" class="filter-select" aria-label="Property type">
+          <option value="">All Configurations</option>
+          <option value="1 BHK">1 BHK</option>
+          <option value="2 BHK">2 BHK</option>
+          <option value="3 BHK">3 BHK</option>
+          <option value="4 BHK">4 BHK</option>
+          <option value="Penthouse">Penthouse</option>
+        </select>
+        <select id="filterFloor" class="filter-select" aria-label="Floor level tier">
+          <option value="">All Floor Tiers</option>
+          <option value="garden">Garden Level (L2–L7)</option>
+          <option value="hill">Hill View (L8–L16)</option>
+          <option value="sky">Sky Residences (L17–L24)</option>
+          <option value="penthouse">Penthouse (L25–L28)</option>
+        </select>
+        <select id="filterSector" class="filter-select" aria-label="Kharghar sector">
+          <option value="">All Sectors</option>
+          {% for sec in sectors %}
+          <option value="{{ sec }}">{{ sec }}</option>
+          {% endfor %}
+        </select>
+        <select id="filterSort" class="filter-select" aria-label="Sort listings">
+          <option value="featured">Sort: Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="area_desc">Largest Area First</option>
+          <option value="newest">Newest Added</option>
+        </select>
+        <button type="button" class="filter-reset" id="filterReset">Reset</button>
+      </div>
+    </div>
+
+    <div class="results-meta" id="resultsMeta">
+      <span>Loading curated Kharghar listings…</span>
+    </div>
+
+    <div class="prop-grid" id="listingsGrid" aria-live="polite"></div>
+    <div class="pagination" id="listingsPagination"></div>
+  </div>
+</section>
+
+<!-- EMI CALCULATOR -->
+<section id="emi">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Plan Your Purchase</div>
+      <h2>Interactive home loan<br><i>&amp; EMI estimator.</i></h2>
+      <p>Adjust your loan amount, interest rate and tenure to estimate monthly EMIs and total interest before you shortlist a home.</p>
+    </div>
+    <div class="emi-box reveal" style="margin-top:42px">
+      <div>
+        <div class="emi-slider-row">
+          <div class="emi-label"><span>Loan Amount</span><b id="emiAmountOut">₹1.20 Cr</b></div>
+          <input id="emiAmount" type="range" min="1500000" max="50000000" step="500000" value="12000000">
+        </div>
+        <div class="emi-slider-row">
+          <div class="emi-label"><span>Interest Rate (p.a.)</span><b id="emiRateOut">8.5%</b></div>
+          <input id="emiRate" type="range" min="6.5" max="12.5" step="0.1" value="8.5">
+        </div>
+        <div class="emi-slider-row">
+          <div class="emi-label"><span>Tenure</span><b id="emiYearsOut">20 Years</b></div>
+          <input id="emiYears" type="range" min="5" max="30" step="1" value="20">
+        </div>
+        <p class="note" style="margin-top:24px">Estimates are indicative only. Our team connects buyers with approved PSU and private bank partners across Navi Mumbai for fast sanctioning.</p>
+      </div>
+      <div class="emi-summary">
+        <div class="emi-donut-wrap">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#3a5f8f" stroke-width="14"></circle>
+            <circle id="emiPrincipalArc" cx="60" cy="60" r="48" fill="none" stroke="#c9a45c" stroke-width="14" stroke-dasharray="301.59" stroke-dashoffset="120" stroke-linecap="butt"></circle>
+          </svg>
+          <div class="emi-center">
+            <small>Monthly EMI</small>
+            <b id="emiMonthlyOut">₹1,04,139</b>
+          </div>
+        </div>
+        <div class="emi-breakdown">
+          <div><span><i class="dot-gold"></i>Principal Amount</span><b id="emiPrincipalText">₹1.20 Cr</b></div>
+          <div><span><i class="dot-blue"></i>Total Interest</span><b id="emiInterestText">₹1.30 Cr</b></div>
+          <div><span>Total Payable</span><b id="emiTotalText">₹2.50 Cr</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">What We Do</div>
+      <h2>Buy. Sell. Rent.<br><i>Handled end to end.</i></h2>
+    </div>
+    <div class="svc-list">
+      <div class="svc-row reveal">
+        <div class="svc-num">i.</div><h3>Buy</h3>
+        <p>Shortlists matched to your budget and lifestyle, accompanied site visits, honest advice on societies and resale value, and support through negotiation, agreement and registration.</p>
+        <button type="button" class="svc-link" data-prefill-intent="buy">Start Buying →</button>
+      </div>
+      <div class="svc-row reveal">
+        <div class="svc-num">ii.</div><h3>Sell</h3>
+        <p>Pricing guidance based on real local demand, photography-ready presentation, qualified buyer visits and a clean, documented closing — so your home sells for what it's worth.</p>
+        <button type="button" class="svc-link" data-prefill-intent="sell">Start Selling →</button>
+      </div>
+      <div class="svc-row reveal">
+        <div class="svc-num">iii.</div><h3>Rent</h3>
+        <p>Verified rental homes for families and professionals, transparent terms, quick agreements and move-in coordination — for tenants and owners alike.</p>
+        <button type="button" class="svc-link" data-prefill-intent="rent">Start Renting →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KHARGHAR + PROCESS -->
+<section>
+  <div class="wrap local-grid">
+    <figure class="local-img reveal">
+      <img src="/static/images/kharghar-hills.jpg" alt="Residential buildings in Kharghar with green hills behind" loading="lazy">
+      <figcaption>{{ settings.tagline }}</figcaption>
+    </figure>
+    <div class="reveal">
+      <div class="eyebrow">Rooted in Kharghar</div>
+      <div class="sec-head">
+        <h2>We don't just sell here.<br><i>We live here.</i></h2>
+        <p>With offices at Shah Arcade, Sector 6 and Jalvayu, Sector 20, our team walks these streets daily — so our advice on sectors, societies, schools and commute times comes from experience, not brochures.</p>
+      </div>
+      <div class="chips">
+        <span>Sector 6 · Shah Arcade</span><span>Jalvayu · Sector 20</span><span>Central Park</span><span>Metro Corridor</span><span>Resale &amp; Rentals</span>
+      </div>
+      <div class="steps">
+        <div class="step-row"><b>01</b><div><h4>Tell us what home means</h4><p>Budget, configuration, preferred sectors — submit an enquiry or message us on WhatsApp.</p></div></div>
+        <div class="step-row"><b>02</b><div><h4>Shortlist &amp; site visits</h4><p>Pick a date and time online; we line up verified options and walk through them with you.</p></div></div>
+        <div class="step-row"><b>03</b><div><h4>Negotiation &amp; paperwork</h4><p>Fair pricing, clear documentation, loan assistance, agreement and registration support.</p></div></div>
+        <div class="step-row"><b>04</b><div><h4>Keys in hand</h4><p>Move in — and call us anytime after. Most of our clients come back.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head-row reveal">
+      <div class="sec-head">
+        <div class="eyebrow">Client Stories</div>
+        <h2>Trusted across<br><i>every Kharghar sector.</i></h2>
+        <p>Rated {{ settings.stat_rating }} across {{ settings.stat_reviews }} public reviews by homeowners, families, tenants and landlords.</p>
+      </div>
+      <button type="button" class="btn btn-subtle" id="openReviewBtn">Share Your Experience</button>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid">
+      {% for r in reviews %}
+      <article class="review-card reveal">
+        <div class="review-stars" aria-label="{{ r.rating }} out of 5 stars">{{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }}</div>
+        <blockquote>“{{ r.quote }}”</blockquote>
+        <div class="review-author">
+          <strong>{{ r.author_name }}</strong>
+          {% if r.role_or_sector %}<span>{{ r.role_or_sector }}</span>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & LEAD FORM -->
+<section class="contact" id="visit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Visit · Call · Message</div>
+      <h2>Your next address<br><i>starts with hello.</i></h2>
+      <p>{{ settings.hours }}. Walk in, book a tour, or submit your requirement directly to our CRM — you'll get an instant reference ticket plus one-tap WhatsApp.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="visit-card">
+          <div class="where">{{ settings.office_1_tag }}</div>
+          <h3>{{ settings.office_1_name }}</h3>
+          <address>{{ settings.office_1_address }}</address>
+          <a class="maps" href="{{ settings.office_1_maps }}" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </div>
+        <div class="visit-card">
+          <div class="where">{{ settings.office_2_tag }}</div>
+          <h3>{{ settings.office_2_name }}</h3>
+          <address>{{ settings.office_2_address }}</address>
+          <a class="maps" href="{{ settings.office_2_maps }}" target="_blank" rel="noopener">Get Directions →</a>
+        </div>
+        <div class="contact-lines">
+          <a href="tel:{{ settings.phone_primary | replace(' ', '') }}"><span>Call / WhatsApp</span><b>{{ settings.phone_primary }}</b></a>
+          <a href="tel:{{ settings.phone_alt | replace(' ', '') }}"><span>Alternate</span><b>{{ settings.phone_alt }}</b></a>
+          <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener"><span>Instagram</span><b>{{ settings.instagram_handle }}</b></a>
+        </div>
+      </div>
+
+      <form class="enquiry reveal" id="enquiryForm" novalidate>
+        <h3>Send your enquiry</h3>
+        <p>Saved securely to our team dashboard with instant reference tracking — and ready to open on WhatsApp in one tap.</p>
+        <div class="field">
+          <label>I want to</label>
+          <div class="seg" id="segIntent">
+            <button type="button" class="active" data-val="buy">Buy</button>
+            <button type="button" data-val="sell">Sell</button>
+            <button type="button" data-val="rent">Rent</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Home type</label>
+          <div class="seg" id="segType">
+            <button type="button" data-val="1 BHK">1 BHK</button>
+            <button type="button" class="active" data-val="2 BHK">2 BHK</button>
+            <button type="button" data-val="3 BHK">3 BHK</button>
+            <button type="button" data-val="Penthouse">Penthouse</button>
+            <button type="button" data-val="Not sure yet">Not sure yet</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="leadName">Your Name *</label>
+            <input id="leadName" type="text" required placeholder="e.g. Rohan Sharma" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="leadPhone">Phone / WhatsApp *</label>
+            <input id="leadPhone" type="tel" required placeholder="+91 98XXX XXXXX" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="areaInput">Preferred area / sector</label>
+            <input id="areaInput" type="text" placeholder="e.g. Sector 6, Central Park…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="budgetInput">Budget (optional)</label>
+            <input id="budgetInput" type="text" placeholder="e.g. ₹1.2 Cr / ₹35k mo" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="leadEmail">Email (optional)</label>
+          <input id="leadEmail" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="leadMessage">Additional preferences (optional)</label>
+          <textarea id="leadMessage" placeholder="Timeline, parking, hill view, school proximity…"></textarea>
+        </div>
+        <div class="enquiry-actions">
+          <button type="submit" class="btn btn-gold" id="enquirySubmitBtn">Submit Enquiry →</button>
+          <button type="button" class="save-copy" id="saveEnquiry">Save a copy to my device</button>
+        </div>
+        <p class="enquiry-status" id="enquiryStatus" role="status"></p>
+        <div id="enquiryTicketBox" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="fbrand">TANISHA<span style="color:var(--gold)">.</span> REAL ESTATE</div>
+    <p>{{ settings.tagline }} · {{ settings.hours }} · {{ settings.phone_primary }}</p>
+  </div>
+  <div>
+    <div class="footer-links">
+      <a href="#listings">Listings</a>
+      <a href="#explore">Tower Explorer</a>
+      <a href="#emi">EMI Calculator</a>
+      <a href="/admin">Agent Portal →</a>
+    </div>
+    <p>*Rating, review count and years in business as listed on public business profiles. Please confirm current availability, configurations and prices with our team.</p>
+  </div>
+</footer>
+
+<!-- VIEW INSIDE PANORAMIC OVERLAY -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+  <div class="viewer-in">
+    <div class="viewer-bar">
+      <button type="button" class="viewer-back" id="viewerBack">← Back</button>
+      <button type="button" class="viewer-close" id="viewerClose" aria-label="Close view">Close ✕</button>
+    </div>
+    <figure class="viewer-stage" id="viewerStage">
+      <div class="drag-hint">Drag to look around</div>
+      <img id="viewerImg" src="/static/images/living-room.jpg" alt="" draggable="false">
+      <figcaption>
+        <div class="viewer-range" id="viewerRange"></div>
+        <h3 id="viewerTitle"></h3>
+      </figcaption>
+    </figure>
+    <div class="viewer-thumbs" id="viewerThumbs" aria-label="More views"></div>
+    <div class="viewer-grid">
+      <div>
+        <p id="viewerDesc"></p>
+        <div class="viewer-cta">
+          <button type="button" class="btn btn-gold" id="viewerFilterBtn">See Live Listings</button>
+          <a class="btn btn-ghost" id="viewerEnter" href="#" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          <a class="btn btn-subtle" href="tel:{{ settings.phone_primary | replace(' ', '') }}">Call Us</a>
+        </div>
+        <p class="note">Photos illustrate the typical finishes and views. Check live availability for exact configurations and floor plans.</p>
+      </div>
+      <ul class="floor-specs" id="viewerSpecs" style="margin-top:0"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARE BAR -->
+<div class="compare-bar" id="compareBar" hidden>
+  <span><b id="compareCount">0</b> / 3 selected to compare</span>
+  <button type="button" class="btn btn-gold btn-sm" id="openCompareBtn">Compare</button>
+  <button type="button" class="btn btn-subtle btn-sm" id="clearCompareBtn">Clear</button>
+</div>
+
+<!-- SITE VISIT MODAL -->
+<div class="modal-backdrop" id="visitModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="visitModalTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="visitModalTitle">Book a Site Visit</h3>
+        <p id="visitModalSub">Choose a convenient date and time — our Kharghar team will confirm promptly.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="visitModal" aria-label="Close">✕</button>
+    </div>
+    <form id="visitForm">
+      <input type="hidden" id="visitListingId" value="">
+      <div class="field-row">
+        <div class="field">
+          <label for="visitName">Full Name *</label>
+          <input id="visitName" type="text" required placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="visitPhone">Phone / WhatsApp *</label>
+          <input id="visitPhone" type="tel" required placeholder="+91 98XXX XXXXX">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="visitDate">Preferred Date *</label>
+          <input id="visitDate" type="date" required>
+        </div>
+        <div class="field">
+          <label for="visitTime">Time Slot *</label>
+          <select id="visitTime" required>
+            <option value="10:00 AM – 11:30 AM">10:00 AM – 11:30 AM</option>
+            <option value="11:30 AM – 1:00 PM">11:30 AM – 1:00 PM</option>
+            <option value="2:00 PM – 4:00 PM">2:00 PM – 4:00 PM</option>
+            <option value="4:00 PM – 6:00 PM" selected>4:00 PM – 6:00 PM</option>
+            <option value="6:00 PM – 8:00 PM">6:00 PM – 8:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="visitEmail">Email (optional)</label>
+        <input id="visitEmail" type="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="visitNotes">Notes (optional)</label>
+        <textarea id="visitNotes" placeholder="Anything specific you'd like to check during the tour?"></textarea>
+      </div>
+      <div class="enquiry-actions">
+        <button type="submit" class="btn btn-gold" id="visitSubmitBtn">Confirm Visit Request →</button>
+      </div>
+      <p class="enquiry-status" id="visitStatus" role="status"></p>
+      <div id="visitConfirmBox" hidden></div>
+    </form>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-backdrop" id="reviewModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="reviewModalTitle">Share Your Experience</h3>
+        <p>Your story helps fellow Kharghar families find a team they can trust.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="reviewModal" aria-label="Close">✕</button>
+    </div>
+    <form id="reviewForm">
+      <div class="field-row">
+        <div class="field">
+          <label for="revAuthor">Your Name *</label>
+          <input id="revAuthor" type="text" required placeholder="e.g. Neha & Amit Rao">
+        </div>
+        <div class="field">
+          <label for="revRole">Role / Sector</label>
+          <input id="revRole" type="text" placeholder="e.g. Bought 2 BHK · Sector 15">
+        </div>
+      </div>
+      <div class="field">
+        <label for="revRating">Rating</label>
+        <select id="revRating">
+          <option value="5" selected>★★★★★ (5 / 5)</option>
+          <option value="4">★★★★☆ (4 / 5)</option>
+          <option value="3">★★★☆☆ (3 / 5)</option>
+          <option value="2">★★☆☆☆ (2 / 5)</option>
+          <option value="1">★☆☆☆☆ (1 / 5)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="revQuote">Your Review *</label>
+        <textarea id="revQuote" required placeholder="Tell us how your buy, sell or rent journey went…"></textarea>
+      </div>
+      <div class="enquiry-actions">
+        <button type="submit" class="btn btn-gold" id="revSubmitBtn">Submit Review</button>
+      </div>
+      <p class="enquiry-status" id="revStatus" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<!-- COMPARE MODAL -->
+<div class="modal-backdrop" id="compareModal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal-head">
+      <div>
+        <h3 id="compareModalTitle">Compare Shortlisted Homes</h3>
+        <p>Side-by-side comparison of your selected Kharghar properties.</p>
+      </div>
+      <button type="button" class="modal-close" data-close-modal="compareModal" aria-label="Close">✕</button>
+    </div>
+    <div class="compare-table-wrap" id="compareContent"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<a class="wa-float" href="https://wa.me/{{ settings.phone_primary_raw }}?text=Hi%20Tanisha%20Real%20Estate%2C%20I%27m%20looking%20for%20a%20home%20in%20Kharghar." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88m8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.4"/></svg>
+  WhatsApp
+</a>
+
+<script id="bootData" type="application/json">{{ {"floorTiers": floor_tiers, "phoneRaw": settings.phone_primary_raw, "brandName": settings.brand_name, "officeAddress": settings.office_1_address, "phonePrimary": settings.phone_primary} | tojson }}</script>
+<script src="/static/js/main.js" defer></script>
+</body>
+</html>
